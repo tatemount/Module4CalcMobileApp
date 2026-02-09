@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Module4TateMount.CalcMobileApp"
+             Title="CalcMobileApp">
+    <VerticalStackLayout Padding="30" Spacing="20">
+        <Label Text="BMI Calculator" FontSize="24" HorizontalOptions="Center" />
+
+        <!-- Gender Selection -->
+        <HorizontalStackLayout HorizontalOptions="Center" Spacing="40">
+            <Image x:Name="MaleImg" Source="male.png" HeightRequest="80" WidthRequest="80" Opacity="0.5">
+                <Image.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OnMaleSelected" />
+                </Image.GestureRecognizers>
+            </Image>
+            <Image x:Name="FemaleImg" Source="female.png" HeightRequest="80" WidthRequest="80" Opacity="0.5">
+                <Image.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OnFemaleSelected" />
+                </Image.GestureRecognizers>
+            </Image>
+        </HorizontalStackLayout>
+
+        <!-- Weight Slider -->
+        <Label Text="{Binding Source={x:Reference WeightSlider}, Path=Value, StringFormat='Weight: {0:F0} lbs'}" />
+        <Slider x:Name="WeightSlider" Minimum="0" Maximum="300" Value="90" ValueChanged="OnInputChanged" />
+
+        <!-- Height Slider -->
+        <Label Text="{Binding Source={x:Reference HeightSlider}, Path=Value, StringFormat='Height: {0:F0} inches'}" />
+        <Slider x:Name="HeightSlider" Minimum="0" Maximum="100" Value="50" ValueChanged="OnInputChanged" />
+
+        <!-- Results -->
+        <Frame BackgroundColor="#000000" Padding="15">
+            <VerticalStackLayout>
+                <Label x:Name="BmiResultLabel" Text="BMI: 0.0" FontSize="20" FontAttributes="Bold" />
+                <Label x:Name="StatusLabel" Text="Status: --" FontSize="18" />
+                <Label x:Name="RecLabel" Text="Recommendations will appear here." FontAttributes="Italic" />
+            </VerticalStackLayout>
+        </Frame>
+    </VerticalStackLayout>
+</ContentPage>
